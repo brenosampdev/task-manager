@@ -210,25 +210,3 @@ db/
 ├── schema.rb
 └── migrate/
 ```
-
----
-
-## Testes
-
-```bash
-# Minitest (padrão Rails)
-bin/rails test
-
-# Apenas models
-bin/rails test test/models
-
-# Apenas controllers
-bin/rails test test/controllers
-```
-
-<!-- Se adicionar RSpec:
-```bash
-bundle exec rspec
-bundle exec rspec spec/models
-bundle exec rspec spec/controllers
-``` -->
