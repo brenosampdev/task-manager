@@ -1,0 +1,11 @@
+<div class="breadcrumbs text-sm self-start">
+  <ul>
+    <% breadcrumbs.each do |crumb| %>
+      <% if crumb[:path] %>
+        <li><%= link_to crumb[:name], crumb[:path], class: "link link-hover text-primary" %></li>
+      <% else %>
+        <li class="text-white/50"><%= crumb[:name] %></li>
+      <% end %>
+    <% end %>
+  </ul>
+</div>

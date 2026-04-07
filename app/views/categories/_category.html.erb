@@ -1,0 +1,35 @@
+<div class="card bg-neutral/20 hover:shadow-primary/50 shadow-lg transition duration-300 ease-in-out">
+  <div class="card-body flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <h3 class="card-title text-lg text-white"><%= category.title %></h3>
+      <span class="badge badge-soft badge-primary px-4 py-3 transition duration-300 hover:scale-110 ease-in-out">
+        <span class="text-white">
+          <%= category.tasks.pending.count %>
+        </span> Pendentes
+      </span>
+    </div>
+
+    <% if category.description.present? %>
+      <p class="text-sm text-base-content/60"><%= category.description %></p>
+    <% end %>
+
+    <div class="card-actions flex flex-row flex-nowrap justify-end items-center mt-2 gap-1">
+      <div class="flex justify-between">
+        <%= link_to category_path(category), class: "btn btn-ghost btn-sm hover:btn-soft btn-primary" do %>
+          <%= heroicon "eye", variant: :outline, options: { class: "size-4" } %>
+          Ver
+        <% end %>
+
+        <%= link_to edit_category_path(category), class: "btn btn-ghost btn-sm hover:btn-soft btn-warning" do %>
+          <%= heroicon "pencil", variant: :outline, options: { class: "size-4" } %>
+          Editar
+        <% end %>
+        
+        <%= button_to category_path(category), method: :delete, class: "btn btn-ghost btn-sm hover:btn-soft btn-error", data: { turbo_confirm: "Tem certeza que deseja excluir esta categoria?" } do %>
+          <%= heroicon "trash", variant: :outline, options: { class: "size-4" } %>
+          Excluir
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

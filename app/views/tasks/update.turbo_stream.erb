@@ -1,0 +1,25 @@
+<%= turbo_stream.replace "tasks_sections" do %>
+  <div id="tasks_sections">
+    <%= render "tasks/tasks_sections", pending_tasks: @pending_tasks, completed_tasks: @completed_tasks %>
+  </div>
+<% end %>
+
+<%= turbo_stream.replace "pending_badge" do %>
+  <span id="pending_badge" class="badge badge-soft badge-primary px-4 py-3 transition duration-300 hover:scale-110 ease-in-out">
+    <span class="text-white">
+      <%= @pending_tasks.count %>
+    </span> Pendentes
+  </span>
+<% end %>
+
+<%= turbo_stream.replace "task_header" do %>
+  <div id="task_header">
+    <%= render "tasks/show_header", task: @task, category: @category %>
+  </div>
+<% end %>
+
+<%= turbo_stream.replace "task_details" do %>
+  <div id="task_details">
+    <%= render "tasks/show_details", task: @task, category: @category %>
+  </div>
+<% end %>

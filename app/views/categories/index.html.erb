@@ -1,0 +1,29 @@
+<div class="flex flex-col gap-10">
+  <%= success_notice(notice, current_user.email.split("@").first) %>
+
+  <div>
+    <div class="flex flex-col gap-4 items-start justify-between sm:flex-row">
+      <h1 class="text-3xl text-shadow-lg text-shadow-purple-800/40">Categorias</h1>
+      <%= link_to new_category_path(@category), class: "btn btn-primary btn-sm" do %>
+        <%= heroicon "plus", variant: :outline, options: { class: "size-5" } %>
+        Nova Categoria
+      <% end %>
+    </div>
+    <div class="mt-6">
+      <% if @categories.any? %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <% @categories.each do |category| %>
+            <%= render category %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="flex flex-col items-center justify-center py-16 text-base-content/50">
+          <%= heroicon "folder-open", variant: :outline, options: { class: "size-16 mb-4" } %>
+          <p class="text-lg">Nenhuma categoria criada ainda.</p>
+          <p class="text-sm">Crie sua primeira categoria para organizar suas tarefas.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+</div>

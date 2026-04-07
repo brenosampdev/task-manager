@@ -1,0 +1,32 @@
+<div id="<%= dom_id(task) %>" class="card bg-primary/10">
+  <div class="card-body py-3 px-4">
+    <div class="flex justify-between">
+      <div class="flex flex-col gap-4 items-start justify-between">
+          <span class="text-2xl leading-tight <%= completed_task_classes(task) %>">
+            <%= task.title %>
+            <%= link_to category_task_path(task.category, task), class: "btn btn-ghost btn-xs align-middle ml-1" do %>
+              <%= heroicon "eye", variant: :outline, options: { class: "size-4" } %>
+            <% end %>
+          </span>
+        <div class="flex flex-col items-start justify-center gap-3 sm:flex-row">
+          <%= priority_badge(task) %>
+          <%= status_badge(task) %>
+          <%= due_date_badge(task) %>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 justify-evenly items-center">
+        <%= form_with url: category_task_path(task.category, task), method: :patch, data: { controller: "checkbox-submit" } do %>
+          <input type="hidden" name="task[status]" value="pending">
+          <%= check_box_tag "task[status]", "completed", task.completed?,
+            class: "checkbox checkbox-success",
+            data: { action: "change->checkbox-submit#submit" } 
+          %>
+        <% end %>
+
+        <%= button_to category_task_path(task.category, task), method: :delete, class: "btn btn-ghost btn-xs text-error", data: { turbo_confirm: "Excluir tarefa?" } do %>
+          <%= heroicon "trash", variant: :outline, options: { class: "size-4" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

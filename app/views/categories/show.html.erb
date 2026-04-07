@@ -1,0 +1,53 @@
+<% content_for :title, @category.title %>
+
+<div class="flex flex-col gap-8">
+  <%= render "shared/breadcrumb", breadcrumbs: [
+    { name: "Categorias", path: categories_path },
+    { name: @category.title }]
+  %>
+
+  <%= success_notice(notice) %>
+
+  <div class="card bg-neutral/10">
+    <div class="card-body">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center justify-start gap-4">
+          <div class="bg-neutral/20 rounded-lg p-3">
+            <%= heroicon "folder", variant: :outline, options: { class: "size-8 text-primary" } %>
+          </div>
+          <div class="flex flex-col items-start">
+            <h2 class="text-2xl font-bold"><%= @category.title %></h2>
+            <% if @category.description.present? %>
+              <p class="text-sm text-white/50 mt-0.5"><%= @category.description %></p>
+            <% end %>
+          </div>
+        </div>
+        <div class="flex gap-2 justify-end sm:flex-col">
+          <span id="pending_badge" class="badge badge-soft badge-primary px-4 py-3 transition duration-300 hover:scale-110 ease-in-out">
+            <span class="text-white">
+              <%= @pending_tasks.count %>
+            </span> Pendentes
+          </span>
+          <%= link_to edit_category_path(@category), class: "btn btn-ghost btn-sm hover:btn-soft btn-warning" do %>
+            <%= heroicon "pencil", variant: :outline, options: { class: "size-4" } %>
+            Editar
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-3xl text-shadow-lg text-shadow-purple-800/40">Tarefas</h3>
+      <%= link_to new_category_task_path(@category), class: "btn btn-primary btn-sm" do %>
+        <%= heroicon "plus", variant: :outline, options: { class: "size-5" } %>
+        Nova Tarefa
+      <% end %>
+    </div>
+
+    <div id="tasks_sections">
+      <%= render "tasks/tasks_sections", pending_tasks: @pending_tasks, completed_tasks: @completed_tasks %>
+    </div>
+  </div>
+</div>

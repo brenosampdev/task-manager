@@ -1,0 +1,38 @@
+<div class="w-full max-w-lg flex flex-col gap-10 justify-center items-center h-full">
+  <%= render layout: "shared/glass_container" do %>
+    <h2 class="card-title text-2xl font-bold justify-center mb-4">Cadastrar-se</h2>
+    
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <div class="flex flex-col gap-5">
+      <div class="card-actions flex flex-col">
+        <%= f.label :email, class: "label" %>
+        <%= f.email_field :email, autocomplete: "email", class: "input input-bordered w-full", placeholder: "Email" %>
+      </div>
+
+      <div class="card-actions flex flex-col">
+        <%= f.label :password, class: "label" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "input w-full input-bordered", placeholder: "Senha" %>
+        <% if @minimum_password_length %>
+          <p class="text-xs label">(A senha deve conter <%= @minimum_password_length %> caracteres no minimo)</p>
+        <% end %>
+      </div>
+
+      <div class="card-actions flex flex-col">
+        <%= f.label :password_confirmation, class: "label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input input-bordered w-full", placeholder: "Confirme a senha" %>
+      </div>
+
+      <div class="form-control mt-5">
+        <%= f.submit "Cadastrar", class: "btn btn-primary w-full" %>
+      </div>
+    </div>
+    <% end %>
+
+
+    <div class="divider text-xs">OU</div>
+
+    <%= render "devise/shared/links", resource: resource %>
+  <% end %>
+</div>

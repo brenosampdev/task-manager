@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-10 items-center h-full">
+  <%= render "shared/breadcrumb", breadcrumbs: [
+    { name: "Categorias", path: categories_path },
+    { name: @category.title, path: category_path(@category) },
+    { name: "Editar Categoria" }]
+  %>
+
+  <%= render layout: "shared/glass_container" do %>
+    <h2 class="card-title text-2xl font-bold justify-center mb-4">Editar Categoria</h2>
+    <%= render "form", category: @category %>
+  <% end %>
+
+</div>

@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-10 w-auto justify-center items-center h-full">
+  <%= render layout: "shared/glass_container" do %>
+    <h2 class="card-title text-2xl font-bold justify-center mb-4">Recuperar senha</h2>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+    <div class="flex flex-col gap-10">
+      <div class="card-actions flex flex-col">
+        <%= f.label :email, class: "label w-full" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input input-bordered w-full", placeholder: "Email"%>
+      </div>
+
+      <div class="card-actions">
+        <%= f.submit "Enviar instruções de redefinição de senha", class: "btn btn-primary w-full" %>
+      </div>
+    </div>
+    <% end %>
+    <div class="divider text-xs">OU</div>
+    <div class="card-actions mt-5 flex items-center justify-center text-center gap-8">
+      <%= render "devise/shared/links" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,14 @@
+<header class="navbar mt-8 px-5 bg-purple-950/5 rounded-box shadow-lg shadow-purple-500/20 border border-primary/40">
+  <div class="navbar-start flex items-center gap-2">
+    <div class ="p-1.5 rounded-lg border border-primary/50">
+        <%= heroicon "clipboard-document-check", variant: :outline, options: { class: "size-5" } %>
+    </div>
+    <span class="text-lg font-semibold bg-linear-to-r from-purple-200 to-purple-400 bg-clip-text text-transparent">TaskManager</span>
+  </div>
+  <div class="navbar-end">
+    <%= button_to destroy_user_session_path, method: :delete, class: "btn btn-ghost btn-sm gap-1 text-white hover:bg-error/80" do %>
+      Sair
+      <%= heroicon "arrow-top-right-on-square", variant: :outline, options: { class: "size-5 text-purple-300" } %>
+    <% end %>
+  </div>
+</header>

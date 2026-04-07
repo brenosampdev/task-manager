@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-10 items-center h-full">
+  <%= render "shared/breadcrumb", breadcrumbs: [
+    { name: "Categorias", path: categories_path },
+    { name: "Nova Categoria" }]
+  %>
+
+  <div class="w-full max-w-lg flex flex-col gap-10">
+    <section class="flex items-center justify-start gap-4 bg-neutral/20 rounded-lg px-5 py-5 border border-white/40">
+      <div class="bg-neutral/20 rounded-lg p-3">
+        <%= heroicon "folder", variant: :outline, options: { class: "size-8 text-primary" } %>
+      </div>
+      <div class="flex flex-col items-start">
+        <h2 class="card-title text-2xl font-bold justify-center">Nova Categoria</h2>
+        <p>Crie uma nova categoria</p>
+      </div>
+    </section>
+
+    <%= render layout: "shared/glass_container" do %>
+      <%= render "form", category: @category %>
+    <% end %>
+  </div>
+
+</div>

@@ -1,0 +1,27 @@
+<%= form_with(model: [@category, task]) do |form| %>
+
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col">
+      <%= form.label :title, "Titulo", class: "label" %>
+      <%= form.text_field :title, class: "input input-bordered w-full", placeholder: "Nome da tarefa" %>
+    </div>
+
+    <div class="flex flex-col">
+      <%= form.label :description, "Descricao", class: "label" %>
+      <%= form.text_field :description, class: "input input-bordered w-full", placeholder: "Descricao da tarefa" %>
+    </div>
+
+    <div class="flex flex-col">
+      <%= form.label :priority, "Prioridade", class: "label" %>
+      <%= form.select :priority, Task.priorities.keys.map { |p| [p.humanize, p] }, { prompt: "Selecione..." }, class: "select select-bordered w-full" %>
+    </div>
+
+    <div class="flex flex-col">
+      <%= form.label :due_date, "Data de vencimento", class: "label" %>
+      <%= form.date_field :due_date, class: "input input-bordered w-full" %>
+    </div>
+
+    <%= error_alert(task) %>
+    <%= form.submit class: "btn btn-primary w-full mt-5" %>
+  </div>
+<% end %>

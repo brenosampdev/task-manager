@@ -1,0 +1,43 @@
+pt-BR:
+  activerecord:
+    models:
+      user: "usuário"
+      category: "categoria"
+      task: "tarefa"
+    attributes:
+      user:
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação de senha"
+      category:
+        title: "Título"
+        description: "Descrição"
+        user: "Usuário"
+      task:
+        title: "Título"
+        description: "Descrição"
+        priority: "Prioridade"
+        status: "Status"
+        due_date: "Data de vencimento"
+        category: "Categoria"
+    errors:
+      models:
+        task:
+          attributes:
+            due_date:
+              in_the_past: "Data informada não pode ser no passado"
+        category:
+          attributes:
+            title:
+              taken: "Categoria já existente"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "não pode ficar em branco"
+      too_short: "é muito curto (mínimo: %{count} caracteres)"
+      too_long: "é muito longo (máximo: %{count} caracteres)"
+      taken: "já está em uso"
+      invalid: "não é válido"
+      not_saved:
+        one: "1 erro impediu este %{resource} de ser salvo:"
+        other: "%{count} erros impediram este %{resource} de ser salvo:"

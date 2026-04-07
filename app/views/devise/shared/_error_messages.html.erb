@@ -1,0 +1,12 @@
+<% if resource.errors.any? %>
+  <div role="alert" class="alert alert-warning rounded-4 flex flex-col" id="error_explanation" data-turbo-temporary>
+    <ul>
+      <% resource.errors.full_messages.each do |message| %>
+        <div class="flex items-center justify-center gap-2">
+          <%= heroicon "information-circle", variant: :outline, options: { class: "size-5"}%>
+          <li><%= message %></li>
+        </div>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -1,0 +1,11 @@
+<div class="alert alert-error mb-4">
+  <%= icon "exclamation-triangle", css_class: "size-5" %>
+  <div>
+    <h3 class="font-bold"><%= pluralize(object.errors.count, "erro", "erros") %> encontrado(s):</h3>
+    <ul class="text-sm mt-1">
+      <% object.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>

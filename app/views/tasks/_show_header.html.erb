@@ -1,0 +1,32 @@
+<section class="flex flex-col items-start justify-between gap-4 bg-neutral/20 rounded-lg px-5 py-5 border border-white/40">
+  <div class="flex justify-between w-full">
+    <div class="flex flex-col gap-3">
+      <span class="text-2xl font-bold leading-tight <%= completed_task_classes(task) %>">
+        <%= task.title %>
+        <%= link_to edit_category_task_path(category, task), class: "btn btn-soft btn-warning btn-xs align-middle ml-1" do %>
+          <%= heroicon "pencil", variant: :outline, options: { class: "size-4" } %>
+        <% end %>
+      </span>
+      <% if task.description.present? %>
+        <p class="text-sm text-white/50"><%= task.description %></p>
+      <% end %>
+      <div class="flex gap-2">
+        <%= priority_badge(task) %>
+        <%= status_badge(task) %>
+      </div>
+    </div>
+    <div class="flex flex-col gap-2 items-center justify-evenly">
+      <%= form_with url: category_task_path(category, task), method: :patch, data: { controller: "checkbox-submit" } do %>
+        <input type="hidden" name="task[status]" value="pending">
+        <%= check_box_tag "task[status]", "completed", task.completed?,
+          class: "checkbox checkbox-success",
+          data: { action: "change->checkbox-submit#submit" } %>
+      <% end %>
+      <%= button_to category_task_path(category, task), method: :delete,
+        class: "btn btn-ghost btn-xs text-error",
+        data: { turbo_confirm: "Excluir tarefa?" } do %>
+        <%= heroicon "trash", variant: :outline, options: { class: "size-4" } %>
+      <% end %>
+    </div>
+  </div>
+</section>

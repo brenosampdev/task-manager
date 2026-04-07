@@ -1,0 +1,8 @@
+<% if flash[:alert] %>
+  <div role="alert" class="alert alert-warning rounded-4 flex flex-col">
+    <div class="flex items-center justify-center gap-2">
+        <%= heroicon "information-circle", variant: :outline, options: { class: "size-5"}%>
+        <p><%= flash[:alert] %></p>
+    </div>
+  </div>
+<% end %>
